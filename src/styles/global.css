@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --color-primary: #123b79;
+  --color-link: #174f9e;
+  --color-link-hover: #0d2e60;
+  --color-background: #ffffff;
+  --color-surface: #f4f4f4;
+  --color-text: #222222;
+  --color-muted: #555555;
+  --color-border: #d8d8d8;
+  --font-family: "Source Sans 3", Arial, sans-serif;
+  --font-size-xs: 0.8125rem;
+  --font-size-sm: 0.9375rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --line-height-body: 1.6;
+  --line-height-heading: 1.2;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --content-width: 1120px;
+  --page-padding: 32px;
+  --border-radius: 0px;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --page-padding: 16px;
+    --font-size-2xl: 1.75rem;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--color-background);
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-body);
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--color-primary);
+  line-height: var(--line-height-heading);
+}
+
+h1 {
+  font-size: var(--font-size-2xl);
+  font-weight: 700;
+}
+
+h2 {
+  font-size: var(--font-size-xl);
+  font-weight: 600;
+}
+
+h3 {
+  font-size: var(--font-size-lg);
+  font-weight: 600;
+}
+
+a {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+a:hover {
+  color: var(--color-link-hover);
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 3px;
+}
+
+button,
+summary {
+  font: inherit;
+}
+
+.site-container {
+  width: min(100% - (var(--page-padding) * 2), var(--content-width));
+  margin-inline: auto;
+}
+
+.page-content {
+  flex: 1;
+  width: min(100% - (var(--page-padding) * 2), var(--content-width));
+  margin-inline: auto;
+  padding: 0 0 var(--space-xl);
+}
+
+.page-header {
+  display: grid;
+  gap: var(--space-sm);
+  max-width: 720px;
+  margin-bottom: var(--space-xl);
+}
+
+.page-header p {
+  color: var(--color-muted);
+}
+
+.section-rule {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--space-lg);
+}
+
+@media (max-width: 768px) {
+  .page-content {
+    padding: 0 0 var(--space-lg);
+  }
+}

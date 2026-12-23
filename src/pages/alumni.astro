@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/baselayout.astro';
+---
+
+<BaseLayout title="Alumni | Southington XC/TF" description="Southington cross country and track & field alumni information.">
+  <section class="page-header">
+    <h1>Alumni</h1>
+    <p>Information for former Southington cross country and track &amp; field athletes, coaches, and families.</p>
+  </section>
+
+  <section class="section-rule" aria-labelledby="alumni-heading">
+    <h2 id="alumni-heading">Alumni information</h2>
+    <p class="prose">Alumni updates, reunions, and program history will be collected here as information becomes available.</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .prose {
+    max-width: 720px;
+    margin-top: var(--space-md);
+    color: var(--color-muted);
+  }
+</style>

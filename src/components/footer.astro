@@ -1,0 +1,77 @@
+---
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="site-container site-footer__content">
+    <div>
+      <p class="site-footer__title">Southington High School</p>
+      <p>Cross Country &amp; Track &amp; Field</p>
+      <p>Southington, Connecticut</p>
+    </div>
+    <nav aria-label="Footer navigation">
+      <a href="/">Home</a>
+      <a href="/records">Records</a>
+      <a href="/resources">Resources</a>
+      <a href="/alumni">Alumni</a>
+    </nav>
+  </div>
+<p class="site-footer__copyright flex justify-end">
+  <span>
+    Created by 
+    <a href="https://ethanhoffman.me" target="_blank" class="no-underline! text-green-300! hover:text-white!">
+  Ethan Hoffman
+</a>
+  </span>
+</p></footer>
+
+<style>
+  .site-footer {
+    background: var(--color-primary);
+    color: var(--color-background);
+    padding-block: var(--space-lg) var(--space-md);
+  }
+
+  .site-footer__content {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-lg);
+  }
+
+  .site-footer p {
+    color: var(--color-background);
+  }
+
+  .site-footer__title {
+    font-weight: 700;
+  }
+
+  .site-footer nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+
+  .site-footer a {
+    color: var(--color-background);
+  }
+
+  .site-footer__copyright {
+    width: min(100% - (var(--page-padding) * 2), var(--content-width));
+    margin: var(--space-lg) auto 0;
+    padding-top: var(--space-md);
+    border-top: 1px solid rgba(255, 255, 255, 0.35);
+    font-size: var(--font-size-xs);
+  }
+
+  @media (max-width: 600px) {
+    .site-footer__content {
+      display: block;
+    }
+
+    .site-footer nav {
+      margin-top: var(--space-md);
+    }
+  }
+</style>

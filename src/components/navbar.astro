@@ -1,0 +1,106 @@
+---
+const currentPath = Astro.url.pathname;
+
+const links = [
+  { label: 'Home', href: '/' },
+  { label: 'Coaches', href: '/coaches' },
+  { label: 'Records', href: '/records' },
+  { label: 'Alumni', href: '/alumni' },
+  { label: 'Resources', href: '/resources' },
+];
+
+const isActive = (href: string) =>
+  currentPath === href || (href !== '/' && currentPath.startsWith(`${href}/`));
+---
+
+<nav class="site-nav" aria-label="Main navigation">
+  <div class="site-container">
+    <details class="site-nav__menu" open>
+      <summary>Menu</summary>
+      <ul class="site-nav__list">
+        {links.map(({ label, href }) => (
+          <li>
+            <a href={href} class={isActive(href) ? 'list-active' : undefined} aria-current={isActive(href) ? 'page' : undefined}>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
+  </div>
+</nav>
+
+<style>
+  .site-nav {
+    flex: 0 0 auto;
+  }
+
+  .site-nav__menu summary {
+    display: none;
+  }
+
+  .site-nav__list {
+    display: flex;
+    gap: var(--space-md);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav a {
+    display: block;
+    padding-block: 10px;
+    color: var(--color-background);
+    font-size: var(--font-size-base);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .site-nav a:hover,
+  .site-nav a.list-active {
+    color: var(--color-background);
+  }
+
+  .site-nav a.list-active {
+    border-bottom: 3px solid var(--color-background);
+  }
+
+  @media (max-width: 768px) {
+    .site-nav__menu summary {
+      display: block;
+      padding-block: 10px;
+      color: var(--color-background);
+      cursor: pointer;
+      font-weight: 600;
+      list-style: none;
+    }
+
+    .site-nav__menu summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .site-nav__menu summary::after {
+      margin-left: var(--space-sm);
+      content: '▾';
+    }
+
+    .site-nav__menu[open] summary {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .site-nav__list {
+      display: block;
+      padding-block: var(--space-sm);
+    }
+
+    .site-nav a {
+      padding-block: var(--space-sm);
+    }
+
+    .site-nav a.list-active {
+      border-bottom: 0;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+</style>

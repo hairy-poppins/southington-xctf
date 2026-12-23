@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/baselayout.astro';
+import CoachProfile from '../components/coachprofile.astro';
+
+const coaches = [
+  {
+    name: 'Cross Country Coaching Staff',
+    role: 'Cross Country',
+    description: 'Coaching information for the fall cross country season will be maintained here.',
+  },
+  {
+    name: 'Track & Field Coaching Staff',
+    role: 'Track & Field',
+    description: 'Coaching information for the indoor and outdoor track & field seasons will be maintained here.',
+  },
+];
+---
+
+<BaseLayout title="Coaches | Southington XC/TF" description="Southington cross country and track & field coaching staff.">
+  <section class="page-header">
+    <h1>Coaching Staff</h1>
+  </section>
+
+  <section aria-label="Coaching staff profiles">
+    {coaches.map((coach) => <CoachProfile {...coach} />)}
+  </section>
+</BaseLayout>

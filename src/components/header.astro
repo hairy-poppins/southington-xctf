@@ -1,0 +1,83 @@
+---
+import Navbar from './navbar.astro';
+---
+
+<header class="site-header">
+  <div class="site-container site-header__content">
+    <div class="site-header__identity">
+      <a class="site-header__logo" href="/" aria-label="Southington XC/TF home">
+        <img src="/southington_logo.svg" alt="" />
+      </a>
+      <div>
+        <p class="site-header__school">Southington</p>
+        <p class="site-header__program">Cross Country and Track &amp; Field</p>
+      </div>
+    </div>
+    <Navbar />
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background: var(--color-primary);
+    color: var(--color-background);
+  }
+
+  .site-header__content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-lg);
+    padding-block: var(--space-md);
+  }
+
+  .site-header__identity {
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+  }
+
+  .site-header__logo {
+    display: block;
+    flex: 0 0 auto;
+    width: 40px;
+    height: 56px;
+    text-decoration: none;
+  }
+
+  .site-header__logo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .site-header__school,
+  .site-header__program {
+    color: var(--color-background);
+  }
+
+  .site-header__school {
+    font-size: var(--font-size-xl);
+    font-weight: 700;
+    line-height: var(--line-height-heading);
+  }
+
+  .site-header__program {
+    margin-top: var(--space-xs);
+  }
+
+  @media (max-width: 768px) {
+    .site-header__content {
+      display: block;
+    }
+
+    .site-header__school {
+      font-size: var(--font-size-lg);
+    }
+
+    .site-header__content :global(.site-nav) {
+      margin-top: var(--space-md);
+    }
+  }
+</style>

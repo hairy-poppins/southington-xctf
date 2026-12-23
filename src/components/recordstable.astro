@@ -1,0 +1,230 @@
+---
+interface RecordEntry {
+  season: 'indoor' | 'outdoor';
+  gender: 'boys' | 'girls';
+  event: string;
+  athlete: string;
+  mark: string;
+  year: string;
+  rank?: number;
+}
+
+interface Props {
+  records: RecordEntry[];
+  events?: string[];
+}
+
+const { records, events = [] } = Astro.props;
+const eventOptions = events.length > 0 ? events : [...new Set(records.map((record) => record.event))];
+const defaultEvent = eventOptions[0] ?? '';
+
+const getTopRecords = (season: string, gender: string, event: string) =>
+  records
+    .filter((record) => record.season === season && record.gender === gender && record.event === event)
+    .sort((a, b) => (a.rank ?? Number.MAX_SAFE_INTEGER) - (b.rank ?? Number.MAX_SAFE_INTEGER))
+    .slice(0, 10);
+
+const initialRecords = getTopRecords('indoor', 'boys', defaultEvent);
+---
+
+<section class="records" data-records={JSON.stringify(records)}>
+  <div class="records__filters" aria-label="Record filters">
+    <label>
+      <span>Season</span>
+      <select data-filter="season">
+        <option value="indoor">Indoor</option>
+        <option value="outdoor">Outdoor</option>
+      </select>
+    </label>
+
+    <label>
+      <span>Category</span>
+      <select data-filter="gender">
+        <option value="boys">Boys</option>
+        <option value="girls">Girls</option>
+      </select>
+    </label>
+
+    <label>
+      <span>Event</span>
+      <select data-filter="event" disabled={eventOptions.length === 0}>
+        {eventOptions.length > 0 ? eventOptions.map((event) => <option value={event}>{event}</option>) : <option>No events available</option>}
+      </select>
+    </label>
+  </div>
+
+  <div class="records-table-wrapper">
+    <table class="records-table">
+      <caption data-record-caption>Top 10 indoor boys records</caption>
+      <thead>
+        <tr>
+          <th scope="col">Rank</th>
+          <th scope="col">Athlete</th>
+          <th scope="col">Mark</th>
+          <th scope="col">Year</th>
+        </tr>
+      </thead>
+      <tbody data-record-rows>
+        {initialRecords.map((record, index) => (
+          <tr>
+            <td>{record.rank ?? index + 1}</td>
+            <th scope="row">{record.athlete}</th>
+            <td class="records-table__mark">{record.mark}</td>
+            <td>{record.year}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="records__empty" data-record-empty hidden>No records are available for this selection yet.</p>
+  </div>
+</section>
+
+<script>
+  interface ClientRecord {
+    season: 'indoor' | 'outdoor';
+    gender: 'boys' | 'girls';
+    event: string;
+    athlete: string;
+    mark: string;
+    year: string;
+    rank?: number;
+  }
+
+  const root = document.querySelector<HTMLElement>('[data-records]');
+
+  if (root) {
+    const records = JSON.parse(root.dataset.records ?? '[]') as ClientRecord[];
+    const seasonSelect = root.querySelector<HTMLSelectElement>('[data-filter="season"]');
+    const genderSelect = root.querySelector<HTMLSelectElement>('[data-filter="gender"]');
+    const eventSelect = root.querySelector<HTMLSelectElement>('[data-filter="event"]');
+    const caption = root.querySelector<HTMLElement>('[data-record-caption]');
+    const rows = root.querySelector<HTMLTableSectionElement>('[data-record-rows]');
+    const emptyState = root.querySelector<HTMLElement>('[data-record-empty]');
+
+    const render = () => {
+      if (!seasonSelect || !genderSelect || !eventSelect || !caption || !rows || !emptyState) return;
+
+      const season = seasonSelect.value;
+      const gender = genderSelect.value;
+      const event = eventSelect.value;
+      const selectedRecords = records
+        .filter((record) => record.season === season && record.gender === gender && record.event === event)
+        .sort((a, b) => (a.rank ?? Number.MAX_SAFE_INTEGER) - (b.rank ?? Number.MAX_SAFE_INTEGER))
+        .slice(0, 10);
+
+      caption.textContent = `Top 10 ${season} ${gender} ${event} records`;
+      rows.replaceChildren(...selectedRecords.map((record, index) => {
+        const row = document.createElement('tr');
+        const rank = document.createElement('td');
+        const athlete = document.createElement('th');
+        const mark = document.createElement('td');
+        const year = document.createElement('td');
+
+        rank.textContent = String(record.rank ?? index + 1);
+        athlete.textContent = record.athlete;
+        athlete.scope = 'row';
+        mark.textContent = record.mark;
+        mark.className = 'records-table__mark';
+        year.textContent = record.year;
+        row.append(rank, athlete, mark, year);
+        return row;
+      }));
+      emptyState.hidden = selectedRecords.length > 0;
+    };
+
+    seasonSelect?.addEventListener('change', render);
+    genderSelect?.addEventListener('change', render);
+    eventSelect?.addEventListener('change', render);
+    render();
+  }
+</script>
+
+<style>
+  .records__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-bottom: var(--space-lg);
+    padding: var(--space-md);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+  }
+
+  .records__filters label {
+    display: grid;
+    gap: var(--space-xs);
+    min-width: 160px;
+    color: var(--color-text);
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+  }
+
+  .records__filters select {
+    min-height: 40px;
+    padding: 6px 32px 6px 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    background: var(--color-background);
+    color: var(--color-text);
+    font: inherit;
+  }
+
+  .records-table-wrapper {
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+  }
+
+  .records-table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: var(--font-size-sm);
+  }
+
+  .records-table caption {
+    padding: var(--space-md);
+    color: var(--color-muted);
+    text-align: left;
+  }
+
+  .records-table th,
+  .records-table td {
+    padding: 12px var(--space-md);
+    border-bottom: 1px solid var(--color-border);
+    text-align: left;
+  }
+
+  .records-table thead th {
+    background: var(--color-primary);
+    color: var(--color-background);
+    font-weight: 600;
+  }
+
+  .records-table tbody tr:nth-child(even) {
+    background: var(--color-surface);
+  }
+
+  .records-table tbody th {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .records-table__mark {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .records__empty {
+    padding: var(--space-lg);
+    color: var(--color-muted);
+  }
+
+  @media (max-width: 600px) {
+    .records__filters {
+      display: grid;
+    }
+
+    .records__filters label {
+      min-width: 0;
+    }
+  }
+</style>

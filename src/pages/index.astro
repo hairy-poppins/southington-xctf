@@ -1,0 +1,122 @@
+---
+import BaseLayout from '../layouts/baselayout.astro';
+---
+
+<BaseLayout title="Southington XC/TF" description="Southington High School cross country and track & field.">
+  <section class="home-hero" aria-labelledby="hero-heading">
+    <div class="home-hero__image">
+      <img src="/xc.jpg" alt="Southington cross country runners competing on a wooded course" />
+    </div>
+    <div class="home-hero__content">
+      <div class="home-hero__copy">
+        <p class="home-hero__eyebrow">Home of the Blue Knights</p>
+        <h1 id="hero-heading">Southington XC/TF</h1>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-rule" aria-labelledby="program-heading">
+    <h2 id="program-heading">About the program</h2>
+    <p class="prose">Southington offers cross country in the fall and track &amp; field during the indoor and outdoor seasons. This site provides program information, coaching contacts, school records, alumni updates, and athlete resources.</p>
+  </section>
+
+  <section class="home-links section-rule" aria-labelledby="information-heading">
+    <h2 id="information-heading">Program information</h2>
+    <ul>
+      <li><a href="/coaches">Coaching staff</a></li>
+      <li><a href="/records">School records</a></li>
+      <li><a href="/alumni">Alumni</a></li>
+      <li><a href="/resources">Athlete resources</a></li>
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .home-hero {
+    position: relative;
+    width: 100vw;
+    min-height: 500px;
+    margin-left: calc(50% - 50vw);
+    margin-bottom: var(--space-xl);
+    overflow: hidden;
+  }
+
+  .home-hero__image {
+    position: absolute;
+    inset: 0;
+  }
+
+  .home-hero__image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .home-hero__content {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    width: min(100% - (var(--page-padding) * 2), var(--content-width));
+    min-height: 500px;
+    margin-inline: auto;
+    padding-bottom: var(--space-xl);
+  }
+
+  .home-hero__copy {
+    max-width: 640px;
+    padding: var(--space-lg) var(--space-xl);
+    background: rgba(18, 59, 121, 0.94);
+    color: var(--color-background);
+  }
+
+  .home-hero__copy h1,
+  .home-hero__copy p {
+    color: var(--color-background);
+  }
+
+  .home-hero__copy h1 {
+    font-size: var(--font-size-2xl);
+  }
+
+  .home-hero__eyebrow {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+  }
+
+  .prose {
+    max-width: 720px;
+    margin-top: var(--space-md);
+    color: var(--color-muted);
+  }
+
+  .home-links {
+    margin-top: var(--space-xl);
+  }
+
+  .home-links ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-sm) var(--space-xl);
+    max-width: 560px;
+    margin: var(--space-md) 0 0;
+    padding-left: 20px;
+  }
+
+  @media (max-width: 600px) {
+    .home-hero,
+    .home-hero__content {
+      min-height: 420px;
+    }
+
+    .home-hero__copy {
+      width: 100%;
+      padding: var(--space-md);
+    }
+
+    .home-links ul {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/baselayout.astro';
+import RecordsTable from '../components/recordstable.astro';
+
+interface RecordEntry {
+  season: 'indoor' | 'outdoor';
+  gender: 'boys' | 'girls';
+  event: string;
+  athlete: string;
+  mark: string;
+  year: string;
+  rank?: number;
+}
+
+const records: RecordEntry[] = [];
+const events = ['55m', '100m', '200m', '400m', '800m', '1600m', '3200m', '5K', 'Long Jump', 'High Jump', 'Shot Put'];
+---
+
+<BaseLayout title="Records | Southington XC/TF" description="Southington cross country and track & field school records.">
+  <section class="page-header">
+    <h1>School records</h1>
+    <p>Use the filters to view the top 10 performances for each season, category, and event.</p>
+  </section>
+
+  <RecordsTable records={records} events={events} />
+</BaseLayout>

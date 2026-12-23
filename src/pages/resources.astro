@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/baselayout.astro';
+import ResourceList from '../components/resourcelist.astro';
+
+const resources = [
+  {
+    title: 'Team handbook',
+    description: 'Program expectations, meet-day information, and team standards.',
+    status: 'Information to be added',
+  },
+  {
+    title: 'Training guides',
+    description: 'Training and preparation information for cross country and track & field athletes.',
+    status: 'Information to be added',
+  },
+  {
+    title: 'Meet information',
+    description: 'Schedules, directions, and other details for athletes and families.',
+    status: 'Information to be added',
+  },
+];
+---
+
+<BaseLayout title="Resources | Southington XC/TF" description="Resources for Southington cross country and track & field athletes and families.">
+  <section class="page-header">
+    <h1>Athlete resources</h1>
+    <p>Program information for Southington cross country and track &amp; field athletes and families.</p>
+  </section>
+
+  <ResourceList resources={resources} />
+</BaseLayout>

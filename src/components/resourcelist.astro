@@ -1,0 +1,77 @@
+---
+interface Resource {
+  title: string;
+  description: string;
+  file?: string;
+  link?: string;
+  status?: string;
+}
+
+interface Props {
+  resources: Resource[];
+}
+
+const { resources } = Astro.props;
+---
+
+<ul class="resource-list">
+  {resources.map((resource) => (
+    <li>
+      <h3>{resource.title}</h3>
+      <p>{resource.description}</p>
+      <div class="resource-list__actions">
+        {resource.file && (
+          <a href={resource.file} download>Download file</a>
+        )}
+        {resource.link && (
+          <a
+            href={resource.link}
+            target={resource.link.startsWith('http') ? '_blank' : undefined}
+            rel={resource.link.startsWith('http') ? 'noreferrer' : undefined}
+          >
+            Open link
+          </a>
+        )}
+        {!resource.file && !resource.link && (
+          <span>{resource.status ?? 'File or link to be added'}</span>
+        )}
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .resource-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .resource-list li {
+    display: grid;
+    gap: var(--space-sm);
+    padding-block: var(--space-lg);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .resource-list li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .resource-list p {
+    max-width: 720px;
+    color: var(--color-muted);
+  }
+
+  .resource-list__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    font-size: var(--font-size-sm);
+  }
+
+  .resource-list__actions span {
+    color: var(--color-muted);
+  }
+</style>
