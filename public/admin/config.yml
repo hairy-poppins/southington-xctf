@@ -1,0 +1,225 @@
+backend:
+  name: github
+  repo: hairy-poppins/southington-xctf
+  branch: main
+  auth_type: additions
+  base_url: https://sveltia-cms-additions.ethanhoffman19.workers.dev
+
+display_url: /
+logo_url: /southington_logo.svg
+
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: coaches
+    label: Coaches
+    label_singular: Coach
+    folder: src/content/coaches
+    create: true
+    slug: '{{slug}}'
+    summary: '{{name}} — {{role}}'
+    sortable_fields:
+      - name
+      - role
+    fields:
+      - label: Name
+        name: name
+        widget: string
+        required: true
+
+      - label: Display order
+        name: order
+        widget: number
+        value_type: int
+        min: 1
+        required: false
+
+      - label: Role
+        name: role
+        widget: string
+        required: true
+
+      - label: Photo
+        name: photo
+        widget: image
+        required: false
+        media_folder: /public/images/coaches
+        public_folder: /images/coaches
+
+      - label: Photo description
+        name: photo_alt
+        widget: string
+        required: false
+        hint: 'Describe the photo for visitors using a screen reader.'
+
+      - label: Contact email
+        name: email
+        widget: string
+        required: false
+        pattern:
+          - '^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$'
+          - 'Enter a valid email address.'
+
+      - label: Biography
+        name: bio
+        widget: markdown
+        required: false
+
+  - name: records
+    label: Records
+    label_singular: Record
+    folder: src/content/records
+    create: true
+    slug: '{{season}}-{{gender}}-{{event}}-{{rank}}-{{slug}}'
+    summary: '{{season}} · {{gender}} · {{event}} · #{{rank}} — {{athlete}}'
+    sortable_fields:
+      - season
+      - gender
+      - event
+      - rank
+      - athlete
+      - year
+    fields:
+      - label: Season
+        name: season
+        widget: select
+        options:
+          - label: Indoor
+            value: indoor
+          - label: Outdoor
+            value: outdoor
+        default: indoor
+        required: true
+
+      - label: Category
+        name: gender
+        widget: select
+        options:
+          - label: Boys
+            value: boys
+          - label: Girls
+            value: girls
+        default: boys
+        required: true
+
+      - label: Event
+        name: event
+        widget: string
+        required: true
+        hint: 'Use the same event name for all records in an event, such as 1600m or Long Jump.'
+
+      - label: Athlete
+        name: athlete
+        widget: string
+        required: true
+
+      - label: Mark
+        name: mark
+        widget: string
+        required: true
+        hint: 'Enter the formatted performance, such as 4:32.18 or 6.42m.'
+
+      - label: Year
+        name: year
+        widget: string
+        required: true
+
+      - label: Rank
+        name: rank
+        widget: number
+        value_type: int
+        min: 1
+        max: 10
+        required: true
+        hint: 'Only the top 10 records for each season, category, and event are displayed.'
+
+  - name: resources
+    label: Resources
+    label_singular: Resource
+    folder: src/content/resources
+    create: true
+    slug: '{{slug}}'
+    summary: '{{title}}'
+    sortable_fields:
+      - title
+    fields:
+      - label: Title
+        name: title
+        widget: string
+        required: true
+
+      - label: Description
+        name: description
+        widget: text
+        required: true
+
+      - label: File
+        name: file
+        widget: file
+        required: false
+        hint: 'Upload a handbook, guide, schedule, or other document.'
+
+      - label: Link
+        name: link
+        widget: string
+        required: false
+        hint: 'Use this for an external or internal web link instead of an uploaded file.'
+
+      - label: Status
+        name: status
+        widget: string
+        required: false
+
+  - name: pages
+    label: Pages
+    files:
+      - name: home
+        label: Home page
+        file: src/content/pages/home.md
+        fields:
+          - label: Page title
+            name: title
+            widget: string
+            required: true
+
+          - label: Page description
+            name: description
+            widget: text
+            required: true
+
+          - label: Hero image
+            name: hero_image
+            widget: image
+            required: false
+
+          - label: Hero image description
+            name: hero_alt
+            widget: string
+            required: false
+
+          - label: Page content
+            name: body
+            widget: markdown
+            required: false
+
+      - name: alumni
+        label: Alumni page
+        file: src/content/pages/alumni.md
+        fields:
+          - label: Page title
+            name: title
+            widget: string
+            required: true
+
+          - label: Page description
+            name: description
+            widget: text
+            required: true
+
+          - label: Page content
+            name: body
+            widget: markdown
+            required: false
+
+ 

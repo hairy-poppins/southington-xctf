@@ -114,7 +114,11 @@ summary {
   flex: 1;
   width: min(100% - (var(--page-padding) * 2), var(--content-width));
   margin-inline: auto;
-  padding: 0 0 var(--space-xl);
+  padding-block: var(--space-xl);
+}
+
+.page-content--flush {
+  padding-top: 0;
 }
 
 .page-header {
@@ -135,6 +139,6 @@ summary {
 
 @media (max-width: 768px) {
   .page-content {
-    padding: 0 0 var(--space-lg);
+    padding-block: var(--space-lg);
   }
 }

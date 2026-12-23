@@ -1,27 +1,42 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/baselayout.astro';
 import CoachProfile from '../components/coachprofile.astro';
 
-const coaches = [
-  {
-    name: 'Cross Country Coaching Staff',
-    role: 'Cross Country',
-    description: 'Coaching information for the fall cross country season will be maintained here.',
-  },
-  {
-    name: 'Track & Field Coaching Staff',
-    role: 'Track & Field',
-    description: 'Coaching information for the indoor and outdoor track & field seasons will be maintained here.',
-  },
-];
+const coachEntries = await getCollection('coaches');
+const coaches = coachEntries
+  .sort((a, b) => (a.data.order ?? Number.MAX_SAFE_INTEGER) - (b.data.order ?? Number.MAX_SAFE_INTEGER))
+  .map(({ data }) => data);
 ---
 
 <BaseLayout title="Coaches | Southington XC/TF" description="Southington cross country and track & field coaching staff.">
   <section class="page-header">
-    <h1>Coaching Staff</h1>
+    <h1>Coaching staff</h1>
+    <p>Information about the coaches supporting Southington cross country and track &amp; field.</p>
   </section>
 
   <section aria-label="Coaching staff profiles">
-    {coaches.map((coach) => <CoachProfile {...coach} />)}
+    {coaches.length > 0 ? (
+      coaches.map((coach) => (
+        <CoachProfile
+          name={coach.name}
+          role={coach.role}
+          photo={coach.photo}
+          photoAlt={coach.photo_alt}
+          bio={coach.bio}
+          email={coach.email}
+        />
+      ))
+    ) : (
+      <p class="empty-state">Coach profiles will appear here when they are published in the CMS.</p>
+    )}
   </section>
 </BaseLayout>
+
+<style>
+  .empty-state {
+    padding-block: var(--space-lg);
+    border-top: 1px solid var(--color-border);
+    color: var(--color-muted);
+  }
+</style>

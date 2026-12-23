@@ -4,74 +4,107 @@ const currentYear = new Date().getFullYear();
 
 <footer class="site-footer">
   <div class="site-container site-footer__content">
-    <div>
-      <p class="site-footer__title">Southington High School</p>
-      <p>Cross Country &amp; Track &amp; Field</p>
-      <p>Southington, Connecticut</p>
+    <div class="site-footer__brand">
+      <img src="/southington_logo.svg" alt="" width="32" height="42" />
+      <div>
+        <p class="site-footer__title">Southington High School</p>
+        <p>Cross Country &amp; Track &amp; Field</p>
+        <p>Southington, Connecticut</p>
+      </div>
     </div>
-    <nav aria-label="Footer navigation">
-      <a href="/">Home</a>
-      <a href="/records">Records</a>
-      <a href="/resources">Resources</a>
-      <a href="/alumni">Alumni</a>
+
+    <nav class="site-footer__nav" aria-label="Footer navigation">
+      <p class="site-footer__label">Explore</p>
+      <div class="site-footer__links">
+        <a href="/">Home</a>
+        <a href="/coaches">Coaches</a>
+        <a href="/records">Records</a>
+        <a href="/resources">Resources</a>
+        <a href="/alumni">Alumni</a>
+      </div>
     </nav>
   </div>
-<p class="site-footer__copyright flex justify-end">
-  <span>
-    Created by 
-    <a href="https://ethanhoffman.me" target="_blank" class="no-underline! text-green-300! hover:text-white!">
-  Ethan Hoffman
-</a>
-  </span>
-</p></footer>
+
+  <div class="site-container site-footer__bottom">
+    <p>&copy; {currentYear} Southington Cross Country &amp; Track &amp; Field</p>
+    <p>Website by <a href="https://ethanhoffman.me" target="_blank" rel="noreferrer">Ethan Hoffman</a></p>
+  </div>
+</footer>
 
 <style>
   .site-footer {
     background: var(--color-primary);
     color: var(--color-background);
-    padding-block: var(--space-lg) var(--space-md);
+    padding-block: var(--space-xl) var(--space-md);
   }
 
   .site-footer__content {
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: var(--space-lg);
+    gap: var(--space-2xl);
+  }
+
+  .site-footer__brand {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-md);
+  }
+
+  .site-footer__brand img {
+    flex: 0 0 auto;
+    object-fit: contain;
   }
 
   .site-footer p {
     color: var(--color-background);
   }
 
-  .site-footer__title {
+  .site-footer__title,
+  .site-footer__label {
     font-weight: 700;
   }
 
-  .site-footer nav {
+  .site-footer__label {
+    margin-bottom: var(--space-sm);
+  }
+
+  .site-footer__links {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-md);
+    gap: var(--space-sm) var(--space-md);
   }
 
   .site-footer a {
     color: var(--color-background);
   }
 
-  .site-footer__copyright {
-    width: min(100% - (var(--page-padding) * 2), var(--content-width));
-    margin: var(--space-lg) auto 0;
+  .site-footer a:hover {
+    color: #ffffff;
+  }
+
+  .site-footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-md);
+    margin-top: var(--space-xl);
     padding-top: var(--space-md);
     border-top: 1px solid rgba(255, 255, 255, 0.35);
     font-size: var(--font-size-xs);
   }
 
-  @media (max-width: 600px) {
-    .site-footer__content {
+  @media (max-width: 700px) {
+    .site-footer__content,
+    .site-footer__bottom {
       display: block;
     }
 
-    .site-footer nav {
-      margin-top: var(--space-md);
+    .site-footer__nav {
+      margin-top: var(--space-lg);
+    }
+
+    .site-footer__bottom p + p {
+      margin-top: var(--space-sm);
     }
   }
 </style>
